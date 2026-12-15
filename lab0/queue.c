@@ -115,12 +115,14 @@ bool q_insert_tail(queue_t *q, int v)
 */
 bool q_remove_head(queue_t *q, int *vp)
 {
-    /* You need to fix up this code. */
-    if((q == NULL) || (q->head == NULL) || (vp == NULL))
+    if((q == NULL) || (q->head == NULL))
         return false;
-    *vp = q->head->value;
+    if(vp != NULL)
+        *vp = q->head->value;
     list_ele_t *rmh = q->head;
     q->head = q->head->next;
+    if(q->head == NULL)
+        q->tail = NULL;
     free(rmh);
     --(q->size);
     return true;
