@@ -16,7 +16,7 @@ Check the correctness and performance of your transpose functions:
     linux> ./test-trans -M 61 -N 67
 
 Check everything at once (this is the program that your instructor runs):
-    linux> ./driver.py    
+    linux> python3 driver.py
 
 ******
 Files:
